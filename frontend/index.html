@@ -1,0 +1,2655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Findora - Lost & Found Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #121629 0%, #16203b 50%, #0c1e3d 100%);
+            min-height: 100vh;
+            color: #ffffff;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+        }
+        
+        .logo i {
+            font-size: 32px;
+            color: #e94560;
+        }
+        
+        .logo h1 {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(90deg, #e94560, #ff6b6b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .notif-bell-btn {
+            position: relative;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            color: white;
+            padding: 9px 14px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .notif-bell-btn:hover {
+            background: rgba(233, 69, 96, 0.2);
+            border-color: #e94560;
+            color: #ff6b6b;
+        }
+
+        .notif-badge {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            background: #e94560;
+            color: white;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 10px;
+            border: 2px solid #121629;
+            display: none;
+        }
+
+        .user-pill {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .user-pill .badge {
+            font-size: 11px;
+            text-transform: uppercase;
+            background: #e94560;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: 700;
+        }
+        
+        .logout-btn {
+            background: rgba(233, 69, 96, 0.1);
+            color: #e94560;
+            border: 1px solid #e94560;
+            padding: 8px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        
+        .logout-btn:hover {
+            background: #e94560;
+            color: white;
+        }
+        
+        /* Auth Container */
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: calc(100vh - 180px);
+        }
+        
+        .auth-box {
+            background: rgba(255,255,255,0.04);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 460px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+        }
+        
+        .auth-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .auth-header i {
+            font-size: 48px;
+            color: #e94560;
+            margin-bottom: 15px;
+        }
+        
+        .auth-header h2 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        
+        .auth-header p {
+            color: #a0a0a0;
+            font-size: 14px;
+        }
+        
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 25px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            padding: 5px;
+        }
+        
+        .auth-tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s;
+            color: #a0a0a0;
+            font-weight: 500;
+        }
+        
+        .auth-tab.active {
+            background: rgba(233, 69, 96, 0.25);
+            color: #ff6b6b;
+            font-weight: 600;
+        }
+        
+        .google-auth-card {
+            text-align: center;
+            padding: 10px 5px;
+        }
+        
+        .google-signin-btn-wrap {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px 0 15px 0;
+            min-height: 48px;
+        }
+        
+        .google-custom-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+            color: #3c4043;
+            font-weight: 600;
+            font-size: 15px;
+            border: 1px solid #dadce0;
+            border-radius: 24px;
+            padding: 12px 24px;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            transition: all 0.2s ease;
+            width: 100%;
+            max-width: 320px;
+        }
+        
+        .google-custom-btn:hover {
+            background: #f8f9fa;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            transform: translateY(-1px);
+        }
+        
+        .google-notice-box {
+            margin-top: 15px;
+            background: rgba(66, 133, 244, 0.08);
+            border: 1px solid rgba(66, 133, 244, 0.25);
+            border-radius: 10px;
+            padding: 12px 14px;
+            font-size: 12px;
+            color: #93b5ee;
+            line-height: 1.5;
+            text-align: left;
+        }
+        
+        .form-group {
+            margin-bottom: 18px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #c0c0c0;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 10px;
+            color: white;
+            font-size: 14px;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #e94560;
+            background: rgba(255,255,255,0.08);
+            box-shadow: 0 0 10px rgba(233, 69, 96, 0.2);
+        }
+        
+        .form-group select option {
+            background: #1a1a2e;
+            color: white;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #e94560, #ff6b6b);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(233, 69, 96, 0.35);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        .otp-notice-box {
+            background: rgba(233, 69, 96, 0.12);
+            border: 1px dashed rgba(233, 69, 96, 0.45);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .otp-input-large {
+            text-align: center;
+            font-size: 24px !important;
+            font-weight: 700 !important;
+            letter-spacing: 8px !important;
+            padding: 12px !important;
+            color: #ff6b6b !important;
+            background: rgba(255,255,255,0.08) !important;
+            border: 2px solid rgba(233, 69, 96, 0.4) !important;
+        }
+
+        .otp-timer-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            font-size: 13px;
+            color: #a0a0a0;
+        }
+
+        .resend-link-btn {
+            background: none;
+            border: none;
+            color: #ff6b6b;
+            cursor: pointer;
+            text-decoration: underline;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 0;
+            transition: color 0.2s;
+        }
+
+        .resend-link-btn:hover {
+            color: #ff8e8e;
+        }
+
+        .resend-link-btn:disabled {
+            color: #777;
+            text-decoration: none;
+            cursor: not-allowed;
+        }
+
+        .back-link-btn {
+            width: 100%;
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.15);
+            color: #c0c0c0;
+            padding: 11px;
+            border-radius: 10px;
+            font-size: 13px;
+            margin-top: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .back-link-btn:hover {
+            background: rgba(255,255,255,0.08);
+            color: white;
+            border-color: rgba(255,255,255,0.3);
+        }
+
+        .spin-icon {
+            animation: fa-spin 1s infinite linear;
+        }
+
+        @keyframes fa-spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Camera Capture Section */
+        .camera-container {
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 18px;
+            text-align: center;
+        }
+
+        .camera-viewport {
+            position: relative;
+            width: 100%;
+            max-width: 280px;
+            height: 190px;
+            margin: 0 auto 12px auto;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #0d111d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .camera-viewport video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scaleX(-1);
+        }
+
+        .camera-viewport img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .camera-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: #718096;
+            font-size: 13px;
+            padding: 10px;
+        }
+
+        .camera-placeholder i {
+            font-size: 34px;
+            color: #a0aec0;
+        }
+
+        .camera-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+
+        .camera-badge.success {
+            background: rgba(46, 204, 113, 0.2);
+            color: #2ecc71;
+            border: 1px solid #2ecc71;
+        }
+
+        .camera-badge.active {
+            background: rgba(233, 69, 96, 0.2);
+            color: #ff6b6b;
+            border: 1px solid #ff6b6b;
+        }
+
+        .camera-actions {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cam-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .cam-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.35);
+        }
+
+        .cam-btn.primary {
+            background: linear-gradient(135deg, #e94560, #ff6b6b);
+            border: none;
+        }
+
+        .cam-btn.primary:hover {
+            filter: brightness(1.1);
+        }
+
+        .user-avatar-img {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #e94560;
+            vertical-align: middle;
+        }
+
+        /* Dashboard */
+        .dashboard {
+            display: none;
+        }
+        
+        .dashboard.active {
+            display: block;
+        }
+        
+        .dashboard-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+        
+        .dashboard-header h2 {
+            font-size: 32px;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+        
+        .dashboard-header p {
+            color: #a0a0a0;
+            font-size: 15px;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+        
+        .dashboard-card {
+            background: rgba(255,255,255,0.04);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 24px;
+            transition: all 0.3s;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(233, 69, 96, 0.4);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            background: rgba(255,255,255,0.07);
+        }
+        
+        .dashboard-card i {
+            font-size: 36px;
+            color: #e94560;
+            margin-bottom: 16px;
+        }
+        
+        .dashboard-card h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .dashboard-card p {
+            color: #9e9e9e;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        /* Navigation pills */
+        .nav-pills {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .nav-pill {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #c0c0c0;
+            padding: 10px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-pill.active, .nav-pill:hover {
+            background: rgba(233, 69, 96, 0.2);
+            color: #ff6b6b;
+            border-color: rgba(233, 69, 96, 0.4);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: #191f36;
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 20px;
+            padding: 30px;
+            width: 100%;
+            max-width: 700px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+        }
+
+        .modal-content.wide {
+            max-width: 950px;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+        
+        .modal-header h3 {
+            font-size: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            color: #a0a0a0;
+            font-size: 24px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .close-btn:hover {
+            color: #e94560;
+        }
+        
+        /* Items & Match Cards Grid */
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .item-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .item-card:hover {
+            border-color: rgba(233, 69, 96, 0.35);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .item-img-container {
+            width: 100%;
+            height: 180px;
+            background: #0d1326;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .item-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .item-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .badge-lost {
+            background: rgba(233, 69, 96, 0.9);
+            color: white;
+        }
+
+        .badge-found {
+            background: rgba(46, 204, 113, 0.9);
+            color: white;
+        }
+
+        .badge-score {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(0,0,0,0.7);
+            color: #ff6b6b;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 700;
+            border: 1px solid rgba(233, 69, 96, 0.5);
+        }
+
+        .item-details {
+            padding: 16px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .item-details h4 {
+            font-size: 17px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .item-meta {
+            font-size: 13px;
+            color: #a0a0a0;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .item-desc {
+            font-size: 13px;
+            color: #d0d0d0;
+            margin: 8px 0 14px 0;
+            line-height: 1.4;
+            flex: 1;
+        }
+
+        .claim-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #e94560, #ff6b6b);
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .claim-btn:hover {
+            filter: brightness(1.1);
+        }
+
+        .action-btn {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            color: white;
+            padding: 8px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 500;
+        }
+
+        .action-btn:hover {
+            background: rgba(255,255,255,0.15);
+        }
+
+        .action-btn.danger {
+            background: rgba(233, 69, 96, 0.2);
+            border-color: #e94560;
+            color: #ff6b6b;
+        }
+
+        .action-btn.success {
+            background: rgba(46, 204, 113, 0.2);
+            border-color: #2ecc71;
+            color: #2ecc71;
+        }
+
+        /* Claim Detail Card */
+        .claim-card, .notif-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 16px;
+        }
+
+        .notif-card.unread {
+            border-color: rgba(233, 69, 96, 0.4);
+            background: rgba(233, 69, 96, 0.05);
+        }
+
+        .claim-card-header, .notif-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .contact-box {
+            background: rgba(46, 204, 113, 0.1);
+            border: 1px solid rgba(46, 204, 113, 0.3);
+            border-radius: 10px;
+            padding: 14px;
+            margin: 12px 0;
+        }
+
+        .contact-box h5 {
+            color: #2ecc71;
+            font-size: 14px;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .contact-item {
+            font-size: 13px;
+            color: #eee;
+            margin-top: 4px;
+        }
+
+        .contact-item a {
+            color: #2ecc71;
+            text-decoration: underline;
+        }
+
+        .proof-photos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin: 12px 0;
+        }
+
+        .proof-photo-item {
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            padding: 8px;
+            text-align: center;
+        }
+
+        .proof-photo-item img {
+            width: 100%;
+            height: 110px;
+            object-fit: cover;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .proof-photo-item img:hover {
+            transform: scale(1.03);
+        }
+
+        .proof-photo-label {
+            font-size: 11px;
+            color: #a0a0a0;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+
+        /* Messages */
+        .message {
+            padding: 14px 18px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+            font-size: 14px;
+        }
+        
+        .message.active {
+            display: block;
+        }
+        
+        .message.success {
+            background: rgba(46, 204, 113, 0.15);
+            border: 1px solid rgba(46, 204, 113, 0.35);
+            color: #2ecc71;
+        }
+        
+        .message.error {
+            background: rgba(233, 69, 96, 0.15);
+            border: 1px solid rgba(233, 69, 96, 0.35);
+            color: #ff6b6b;
+        }
+
+        /* Highlight banner */
+        .claim-item-banner {
+            background: rgba(233, 69, 96, 0.1);
+            border: 1px solid rgba(233, 69, 96, 0.3);
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .claim-item-banner img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            width: 100%;
+        }
+        
+        .file-input-wrapper input[type=file] {
+            width: 100%;
+            padding: 10px 14px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 10px;
+            color: white;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        
+        .file-input-wrapper input[type=file]::file-selector-button {
+            background: rgba(233, 69, 96, 0.2);
+            color: #ff6b6b;
+            border: 1px solid #e94560;
+            padding: 6px 14px;
+            border-radius: 6px;
+            margin-right: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .file-input-wrapper input[type=file]::file-selector-button:hover {
+            background: #e94560;
+            color: white;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #888;
+        }
+        .empty-state i {
+            font-size: 40px;
+            margin-bottom: 12px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo" onclick="showDashboardHome()">
+                <i class="fas fa-search-location"></i>
+                <h1>Findora</h1>
+            </div>
+            <div class="user-info hidden" id="user-info">
+                <button class="notif-bell-btn" onclick="openNotificationsModal()" title="Inbox / Notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="notif-badge" id="notif-badge">0</span>
+                </button>
+                <div class="user-pill">
+                    <span id="user-avatar-container"><i class="fas fa-user-circle"></i></span>
+                    <span id="user-name">User</span>
+                    <span class="badge" id="user-role-badge">USER</span>
+                </div>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </header>
+        
+        <!-- Global Message Notification -->
+        <div id="message" class="message"></div>
+        
+        <!-- Auth Section -->
+        <div class="auth-container" id="auth-section">
+            <div class="auth-box">
+                <div class="auth-header">
+                    <i class="fas fa-shield-alt"></i>
+                    <h2>Welcome to Findora</h2>
+                    <p>AI-Powered Lost & Found Portal</p>
+                </div>
+                
+                <div class="auth-tabs">
+                    <div class="auth-tab active" id="tab-btn-user" onclick="switchAuthTab('user-google')">
+                        <i class="fab fa-google" style="color: #4285F4; margin-right: 6px;"></i> User Sign In
+                    </div>
+                    <div class="auth-tab" id="tab-btn-admin" onclick="switchAuthTab('admin')">
+                        <i class="fas fa-user-shield" style="color: #e94560; margin-right: 6px;"></i> Admin Portal
+                    </div>
+                </div>
+                
+                <!-- Regular User Google Sign-In -->
+                <div id="user-google-form">
+                    <div class="google-auth-card">
+                        <div style="width: 56px; height: 56px; border-radius: 50%; background: rgba(255,255,255,0.06); display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;">
+                            <i class="fab fa-google" style="font-size: 28px; color: #4285F4;"></i>
+                        </div>
+                        <h3 style="font-size: 18px; margin-bottom: 8px;">Sign in with Gmail</h3>
+                        <p style="color: #a0a0a0; font-size: 14px; margin-bottom: 20px;">Use your Google account to access Findora. Your items, claims, and data will be linked directly to your Gmail account.</p>
+
+                        <!-- Google GIS Button Container -->
+                        <div class="google-signin-btn-wrap" id="google-signin-btn-container">
+                            <button type="button" class="google-custom-btn" onclick="triggerGoogleSignIn()">
+                                <svg width="18" height="18" viewBox="0 0 24 24" style="margin-right: 10px;">
+                                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                                </svg>
+                                Continue with Google
+                            </button>
+                        </div>
+
+                        <div class="google-notice-box">
+                            <i class="fas fa-shield-alt" style="margin-right: 4px;"></i> Every time you sign in, Google prompts you to select or authenticate your Gmail account.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admin Login Form (Unchanged for Admin) -->
+                <div id="login-form" class="hidden">
+                    <div style="margin-bottom: 16px; font-size: 13px; color: #a0a0a0; text-align: center;">
+                        <i class="fas fa-user-shield" style="color: #e94560;"></i> Administrator Credentials Login
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> Admin Email Address</label>
+                        <input type="email" id="login-email" placeholder="e.g., admin@findora.com">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" id="login-password" placeholder="Enter admin password">
+                    </div>
+                    <button class="submit-btn" onclick="login()">
+                        <i class="fas fa-sign-in-alt"></i> Login as Administrator
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Dashboard Section -->
+        <div class="dashboard" id="dashboard-section">
+            <div class="dashboard-header">
+                <h2>Lost & Found Dashboard</h2>
+                <p>Report items, search matches via AI, or claim your found belongings</p>
+            </div>
+            
+            <div class="dashboard-grid">
+                <div class="dashboard-card" onclick="openModal('report-modal')">
+                    <i class="fas fa-plus-circle"></i>
+                    <h3>Report Item</h3>
+                    <p>Report a lost or found item with details and photo for AI matching.</p>
+                </div>
+                
+                <div class="dashboard-card" onclick="openModal('search-modal')">
+                    <i class="fas fa-search"></i>
+                    <h3>Search Matches</h3>
+                    <p>Search using text filters or upload an image for AI similarity search.</p>
+                </div>
+
+                <div class="dashboard-card" onclick="openBrowseItemsModal()">
+                    <i class="fas fa-th-large"></i>
+                    <h3>Browse All Items</h3>
+                    <p>Browse all active lost and found items currently in the system.</p>
+                </div>
+
+                <div class="dashboard-card" onclick="openNotificationsModal()">
+                    <i class="fas fa-inbox"></i>
+                    <h3>Messages & Inbox</h3>
+                    <p>View return requests, contact details of finders/owners, and coordinate handovers.</p>
+                </div>
+                
+                <div class="dashboard-card" onclick="openMyItemsModal()">
+                    <i class="fas fa-clipboard-list"></i>
+                    <h3>My Items</h3>
+                    <p>View, update, or resolve items you have reported.</p>
+                </div>
+                
+                <div class="dashboard-card" onclick="openMyClaimsModal()">
+                    <i class="fas fa-file-invoice"></i>
+                    <h3>My Claims</h3>
+                    <p>Track your claims, view uploaded bill & proof photos, and review status.</p>
+                </div>
+
+                <div class="dashboard-card" id="admin-card" onclick="openAdminClaimsModal()">
+                    <i class="fas fa-user-shield"></i>
+                    <h3>Admin Claims Review</h3>
+                    <p>Review submitted ownership claims, verify bills, and approve or reject.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Report Item Modal -->
+    <div class="modal" id="report-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-plus-circle" style="color: #e94560;"></i> Report an Item</h3>
+                <button class="close-btn" onclick="closeModal('report-modal')">&times;</button>
+            </div>
+            
+            <div class="form-group">
+                <label>Item Type</label>
+                <select id="item-type">
+                    <option value="lost">Lost Item (I lost something)</option>
+                    <option value="found">Found Item (I found someone's item)</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Item Name / Title</label>
+                <input type="text" id="item-name" placeholder="e.g., Apple iPhone 14 Pro, Black Leather Wallet">
+            </div>
+            
+            <div class="form-group">
+                <label>Category</label>
+                <select id="item-category">
+                    <option value="Electronics">Electronics</option>
+                    <option value="Accessories">Accessories</option>
+                    <option value="Clothing">Clothing</option>
+                    <option value="Documents">Documents & IDs</option>
+                    <option value="Bags">Bags & Luggage</option>
+                    <option value="Keys">Keys</option>
+                    <option value="Wallet">Wallets & Purses</option>
+                    <option value="Jewelry">Jewelry & Watches</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Detailed Description</label>
+                <textarea id="item-description" rows="3" placeholder="Describe color, scratches, stickers, contents, or distinguishing features..."></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>Location</label>
+                <input type="text" id="item-location" placeholder="e.g., Library 2nd Floor, Campus Bus 4, Cafeteria">
+            </div>
+            
+            <div class="form-group">
+                <label>Date & Time</label>
+                <input type="datetime-local" id="item-date">
+            </div>
+            
+            <div class="form-group">
+                <label>Item Photo (Required for AI matching)</label>
+                <div class="file-input-wrapper">
+                    <input type="file" id="item-image" accept="image/*">
+                </div>
+            </div>
+            
+            <button class="submit-btn" onclick="reportItem()">
+                <i class="fas fa-paper-plane"></i> Submit Item Report
+            </button>
+        </div>
+    </div>
+    
+    <!-- Search Modal -->
+    <div class="modal" id="search-modal">
+        <div class="modal-content wide">
+            <div class="modal-header">
+                <h3><i class="fas fa-search" style="color: #e94560;"></i> AI Similarity Search</h3>
+                <button class="close-btn" onclick="closeModal('search-modal')">&times;</button>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                <div class="form-group">
+                    <label>Keyword / Name</label>
+                    <input type="text" id="search-name" placeholder="e.g., Phone, Bag, Keys">
+                </div>
+                
+                <div class="form-group">
+                    <label>Category Filter</label>
+                    <select id="search-category">
+                        <option value="">All Categories</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Accessories">Accessories</option>
+                        <option value="Clothing">Clothing</option>
+                        <option value="Documents">Documents & IDs</option>
+                        <option value="Bags">Bags & Luggage</option>
+                        <option value="Keys">Keys</option>
+                        <option value="Wallet">Wallets & Purses</option>
+                        <option value="Jewelry">Jewelry & Watches</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Upload Reference Image for AI Matching (Optional)</label>
+                <div class="file-input-wrapper">
+                    <input type="file" id="search-image" accept="image/*">
+                </div>
+                <p style="font-size: 12px; color: #a0a0a0; margin-top: 6px;">
+                    <i class="fas fa-sparkles"></i> AI will compute CLIP embeddings and rank candidate matches.
+                </p>
+            </div>
+            
+            <button class="submit-btn" onclick="searchMatches()">
+                <i class="fas fa-search"></i> Search For Matches
+            </button>
+            
+            <div id="search-results" class="items-grid"></div>
+        </div>
+    </div>
+
+    <!-- Browse All Items Modal -->
+    <div class="modal" id="browse-modal">
+        <div class="modal-content wide">
+            <div class="modal-header">
+                <h3><i class="fas fa-th-large" style="color: #e94560;"></i> Browse All Reported Items</h3>
+                <button class="close-btn" onclick="closeModal('browse-modal')">&times;</button>
+            </div>
+            
+            <div class="nav-pills">
+                <div class="nav-pill active" onclick="filterBrowse('all', this)">All Items</div>
+                <div class="nav-pill" onclick="filterBrowse('found', this)">Found Items</div>
+                <div class="nav-pill" onclick="filterBrowse('lost', this)">Lost Items</div>
+            </div>
+
+            <div id="browse-items-container" class="items-grid"></div>
+        </div>
+    </div>
+
+    <!-- Notifications Modal -->
+    <div class="modal" id="notifications-modal">
+        <div class="modal-content wide">
+            <div class="modal-header">
+                <h3><i class="fas fa-inbox" style="color: #e94560;"></i> Messages & Return Requests</h3>
+                <button class="close-btn" onclick="closeModal('notifications-modal')">&times;</button>
+            </div>
+            <div id="notifications-container"></div>
+        </div>
+    </div>
+
+    <!-- My Items Modal -->
+    <div class="modal" id="my-items-modal">
+        <div class="modal-content wide">
+            <div class="modal-header">
+                <h3><i class="fas fa-clipboard-list" style="color: #e94560;"></i> My Reported Items</h3>
+                <button class="close-btn" onclick="closeModal('my-items-modal')">&times;</button>
+            </div>
+            <div id="my-items-container" class="items-grid"></div>
+        </div>
+    </div>
+
+    <!-- My Claims Modal -->
+    <div class="modal" id="my-claims-modal">
+        <div class="modal-content wide">
+            <div class="modal-header">
+                <h3><i class="fas fa-file-invoice" style="color: #e94560;"></i> My Claims & Proof Submissions</h3>
+                <button class="close-btn" onclick="closeModal('my-claims-modal')">&times;</button>
+            </div>
+            <div id="my-claims-container"></div>
+        </div>
+    </div>
+
+    <!-- Admin Claims Modal -->
+    <div class="modal" id="admin-claims-modal">
+        <div class="modal-content wide">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-shield" style="color: #e94560;"></i> Admin Claims Verification</h3>
+                <button class="close-btn" onclick="closeModal('admin-claims-modal')">&times;</button>
+            </div>
+            <div id="admin-claims-container"></div>
+        </div>
+    </div>
+
+    <!-- Claim Item Modal (Submit Proof Photos + Bill) -->
+    <div class="modal" id="claim-item-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-certificate" style="color: #e94560;"></i> Submit Item Claim</h3>
+                <button class="close-btn" onclick="closeModal('claim-item-modal')">&times;</button>
+            </div>
+
+            <div id="claim-target-banner" class="claim-item-banner"></div>
+
+            <input type="hidden" id="claim-item-id">
+
+            <div class="form-group">
+                <label><i class="fas fa-comment-dots"></i> Proof Description / Message</label>
+                <textarea id="claim-message" rows="3" placeholder="Provide details proving this is yours (e.g. serial numbers, passcode info, distinguishing marks, inside contents)..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-file-invoice-dollar"></i> Upload Bill / Invoice / Receipt Photo</label>
+                <div class="file-input-wrapper">
+                    <input type="file" id="claim-bill-image" accept="image/*">
+                </div>
+                <p style="font-size: 11px; color: #a0a0a0; margin-top: 4px;">Upload purchase bill, receipt, or warranty card.</p>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-camera"></i> Upload Additional Item / Proof Photo</label>
+                <div class="file-input-wrapper">
+                    <input type="file" id="claim-proof-image" accept="image/*">
+                </div>
+                <p style="font-size: 11px; color: #a0a0a0; margin-top: 4px;">Upload a past photo of the item, serial number photo, or packaging.</p>
+            </div>
+
+            <button class="submit-btn" onclick="submitClaim()">
+                <i class="fas fa-paper-plane"></i> Submit Ownership Claim
+            </button>
+        </div>
+    </div>
+
+    <!-- Image Fullscreen Preview Modal -->
+    <div class="modal" id="preview-image-modal" onclick="closeModal('preview-image-modal')">
+        <div style="max-width: 90%; max-height: 90%;">
+            <img id="preview-image-src" src="" style="max-width: 100%; max-height: 85vh; border-radius: 12px; border: 2px solid rgba(255,255,255,0.2);">
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = window.location.origin + '/api/v1';
+        let currentUser = null;
+        let authToken = null;
+        let allBrowseItems = [];
+        let googleClientId = '';
+        let googleTokenClient = null;
+
+        // Check authentication on load
+        window.onload = function() {
+            const savedToken = localStorage.getItem('token');
+            const savedUser = localStorage.getItem('user');
+            
+            // Set default date to now in report form
+            const now = new Date();
+            now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+            const dateInput = document.getElementById('item-date');
+            if (dateInput) dateInput.value = now.toISOString().slice(0, 16);
+
+            // Initialize Google Identity Services
+            initGoogleAuth();
+
+            if (savedToken && savedUser) {
+                authToken = savedToken;
+                currentUser = JSON.parse(savedUser);
+                showDashboard();
+            }
+        };
+
+        async function initGoogleAuth() {
+            try {
+                const res = await fetch(`${API_BASE}/auth/config`);
+                if (res.ok) {
+                    const data = await res.json();
+                    googleClientId = data.google_client_id || '';
+                }
+            } catch (e) {
+                console.error('Failed to load auth config:', e);
+            }
+            setupGoogleAuthUI();
+        }
+
+        function setupGoogleAuthUI() {
+            if (!googleClientId) {
+                return;
+            }
+
+            if (window.google && google.accounts) {
+                if (google.accounts.id) {
+                    google.accounts.id.initialize({
+                        client_id: googleClientId,
+                        callback: handleGoogleCredentialResponse,
+                        auto_select: false,
+                        cancel_on_tap_outside: false
+                    });
+
+                    const container = document.getElementById('google-signin-btn-container');
+                    if (container) {
+                        container.innerHTML = '';
+                        google.accounts.id.renderButton(container, {
+                            type: 'standard',
+                            theme: 'filled_blue',
+                            size: 'large',
+                            text: 'signin_with',
+                            shape: 'rectangular',
+                            logo_alignment: 'left',
+                            width: 300
+                        });
+                    }
+                }
+
+                if (google.accounts.oauth2) {
+                    googleTokenClient = google.accounts.oauth2.initTokenClient({
+                        client_id: googleClientId,
+                        scope: 'openid email profile',
+                        prompt: 'select_account',
+                        callback: async (tokenResponse) => {
+                            if (tokenResponse && tokenResponse.access_token) {
+                                await handleGoogleAccessToken(tokenResponse.access_token);
+                            }
+                        }
+                    });
+                }
+            } else {
+                setTimeout(setupGoogleAuthUI, 400);
+            }
+        }
+
+        function triggerGoogleSignIn() {
+            if (!googleClientId) {
+                showMessage('Google OAuth Client ID is not configured yet. Please configure GOOGLE_CLIENT_ID in findora/.env', 'error');
+                return;
+            }
+            if (googleTokenClient) {
+                googleTokenClient.requestAccessToken({ prompt: 'select_account' });
+            } else if (window.google && google.accounts && google.accounts.id) {
+                google.accounts.id.prompt();
+            } else {
+                showMessage('Loading Google Identity Services... Please try again.', 'error');
+            }
+        }
+
+        async function handleGoogleCredentialResponse(response) {
+            if (!response || !response.credential) {
+                showMessage('Google sign-in was cancelled or failed.', 'error');
+                return;
+            }
+            await sendGoogleAuthToBackend({ credential: response.credential });
+        }
+
+        async function handleGoogleAccessToken(accessToken) {
+            if (!accessToken) {
+                showMessage('Google sign-in was cancelled or failed.', 'error');
+                return;
+            }
+            await sendGoogleAuthToBackend({ access_token: accessToken });
+        }
+
+        async function sendGoogleAuthToBackend(payload) {
+            try {
+                showMessage('Signing in with Google...', 'info');
+                const res = await fetch(`${API_BASE}/auth/google`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (res.ok) {
+                    authToken = data.access_token;
+                    localStorage.setItem('token', authToken);
+                    currentUser = data.user;
+                    localStorage.setItem('user', JSON.stringify(currentUser));
+                    showMessage(`Welcome, ${currentUser.name}!`, 'success');
+                    showDashboard();
+                } else {
+                    showMessage(data.detail || 'Failed to authenticate with Google.', 'error');
+                }
+            } catch (err) {
+                console.error('Google Auth backend error:', err);
+                showMessage('Network error during Google sign-in. Please try again.', 'error');
+            }
+        }
+
+        let otpTimerInterval = null;
+        let cameraStream = null;
+        let capturedPhotoBase64 = null;
+
+        function switchAuthTab(tab) {
+            document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+            if (window.event && window.event.target) {
+                const targetTab = window.event.target.closest('.auth-tab') || window.event.target;
+                targetTab.classList.add('active');
+            }
+            
+            stopCameraStream();
+
+            if (tab === 'admin' || tab === 'admin-login') {
+                const adminTab = document.getElementById('tab-btn-admin');
+                if (adminTab) adminTab.classList.add('active');
+                const userTab = document.getElementById('tab-btn-user');
+                if (userTab) userTab.classList.remove('active');
+                const userForm = document.getElementById('user-google-form');
+                if (userForm) userForm.classList.add('hidden');
+                const loginForm = document.getElementById('login-form');
+                if (loginForm) loginForm.classList.remove('hidden');
+            } else {
+                const userTab = document.getElementById('tab-btn-user');
+                if (userTab) userTab.classList.add('active');
+                const adminTab = document.getElementById('tab-btn-admin');
+                if (adminTab) adminTab.classList.remove('active');
+                const userForm = document.getElementById('user-google-form');
+                if (userForm) userForm.classList.remove('hidden');
+                const loginForm = document.getElementById('login-form');
+                if (loginForm) loginForm.classList.add('hidden');
+            }
+        }
+
+        function showMessage(message, type) {
+            const msgDiv = document.getElementById('message');
+            msgDiv.innerHTML = `<div><i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-triangle'}"></i> ${message}</div>`;
+            msgDiv.className = `message active ${type}`;
+            setTimeout(() => {
+                msgDiv.className = 'message';
+            }, 6000);
+        }
+
+        // ==========================================
+        // CAMERA CAPTURE LOGIC
+        // ==========================================
+
+        async function startCamera() {
+            const video = document.getElementById('camera-feed');
+            const placeholder = document.getElementById('camera-placeholder');
+            const preview = document.getElementById('photo-preview');
+            const startBtn = document.getElementById('btn-start-camera');
+            const captureBtn = document.getElementById('btn-capture-photo');
+            const retakeBtn = document.getElementById('btn-retake-photo');
+            const statusDiv = document.getElementById('camera-status');
+
+            try {
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                    showMessage('Camera is not supported on this browser/device. Please use the Upload button.', 'error');
+                    return;
+                }
+
+                stopCameraStream();
+
+                cameraStream = await navigator.mediaDevices.getUserMedia({
+                    video: { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: 'user' },
+                    audio: false
+                });
+
+                video.srcObject = cameraStream;
+                await video.play();
+
+                if (placeholder) placeholder.classList.add('hidden');
+                if (preview) preview.classList.add('hidden');
+                if (video) video.classList.remove('hidden');
+
+                if (startBtn) startBtn.classList.add('hidden');
+                if (captureBtn) captureBtn.classList.remove('hidden');
+                if (retakeBtn) retakeBtn.classList.add('hidden');
+
+                if (statusDiv) {
+                    statusDiv.style.display = 'block';
+                    statusDiv.innerHTML = '<span class="camera-badge active"><i class="fas fa-circle" style="font-size: 8px;"></i> Live Camera Active</span>';
+                }
+            } catch (err) {
+                console.error('Camera access error:', err);
+                showMessage('Could not access camera (permission denied or no camera device). You can upload a photo instead.', 'error');
+            }
+        }
+
+        function capturePhoto() {
+            const video = document.getElementById('camera-feed');
+            const canvas = document.getElementById('photo-canvas');
+            const preview = document.getElementById('photo-preview');
+            const captureBtn = document.getElementById('btn-capture-photo');
+            const retakeBtn = document.getElementById('btn-retake-photo');
+            const statusDiv = document.getElementById('camera-status');
+
+            if (!video || !cameraStream) return;
+
+            canvas.width = video.videoWidth || 640;
+            canvas.height = video.videoHeight || 480;
+            const ctx = canvas.getContext('2d');
+
+            // Draw mirror view snapshot
+            ctx.translate(canvas.width, 0);
+            ctx.scale(-1, 1);
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+            capturedPhotoBase64 = canvas.toDataURL('image/jpeg', 0.85);
+
+            stopCameraStream();
+
+            if (video) video.classList.add('hidden');
+            if (preview) {
+                preview.src = capturedPhotoBase64;
+                preview.classList.remove('hidden');
+            }
+
+            if (captureBtn) captureBtn.classList.add('hidden');
+            if (retakeBtn) retakeBtn.classList.remove('hidden');
+
+            if (statusDiv) {
+                statusDiv.style.display = 'block';
+                statusDiv.innerHTML = '<span class="camera-badge success"><i class="fas fa-check-circle"></i> Photo Captured Successfully</span>';
+            }
+            showMessage('User photo captured successfully!', 'success');
+        }
+
+        function retakePhoto() {
+            capturedPhotoBase64 = null;
+            startCamera();
+        }
+
+        function handlePhotoUpload(input) {
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    stopCameraStream();
+                    capturedPhotoBase64 = e.target.result;
+
+                    const placeholder = document.getElementById('camera-placeholder');
+                    const video = document.getElementById('camera-feed');
+                    const preview = document.getElementById('photo-preview');
+                    const startBtn = document.getElementById('btn-start-camera');
+                    const captureBtn = document.getElementById('btn-capture-photo');
+                    const retakeBtn = document.getElementById('btn-retake-photo');
+                    const statusDiv = document.getElementById('camera-status');
+
+                    if (placeholder) placeholder.classList.add('hidden');
+                    if (video) video.classList.add('hidden');
+                    if (preview) {
+                        preview.src = capturedPhotoBase64;
+                        preview.classList.remove('hidden');
+                    }
+
+                    if (startBtn) startBtn.classList.add('hidden');
+                    if (captureBtn) captureBtn.classList.add('hidden');
+                    if (retakeBtn) retakeBtn.classList.remove('hidden');
+
+                    if (statusDiv) {
+                        statusDiv.style.display = 'block';
+                        statusDiv.innerHTML = '<span class="camera-badge success"><i class="fas fa-check-circle"></i> Photo Uploaded</span>';
+                    }
+                    showMessage('Photo uploaded successfully!', 'success');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function stopCameraStream() {
+            if (cameraStream) {
+                try {
+                    cameraStream.getTracks().forEach(track => track.stop());
+                } catch (e) {}
+                cameraStream = null;
+            }
+        }
+
+        // ==========================================
+        // REGISTRATION WITH OTP VERIFICATION
+        // ==========================================
+
+        function backToRegDetails() {
+            if (otpTimerInterval) clearInterval(otpTimerInterval);
+            document.getElementById('reg-step-details').classList.remove('hidden');
+            document.getElementById('reg-step-otp').classList.add('hidden');
+            document.getElementById('reg-otp-input').value = '';
+        }
+
+        function startOtpTimer(durationSeconds = 300) {
+            if (otpTimerInterval) clearInterval(otpTimerInterval);
+            let remaining = durationSeconds;
+            const timerEl = document.getElementById('reg-otp-timer');
+            const resendBtn = document.getElementById('reg-resend-btn');
+            const verifyBtn = document.getElementById('reg-verify-btn');
+
+            if (verifyBtn) verifyBtn.disabled = false;
+            if (resendBtn) resendBtn.disabled = true;
+
+            function updateDisplay() {
+                const mins = Math.floor(remaining / 60);
+                const secs = remaining % 60;
+                if (timerEl) {
+                    timerEl.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+                }
+
+                if (remaining <= 0) {
+                    clearInterval(otpTimerInterval);
+                    if (timerEl) timerEl.textContent = 'Expired';
+                    if (resendBtn) resendBtn.disabled = false;
+                    showMessage('Your OTP has expired. Please click "Resend OTP".', 'error');
+                }
+                remaining--;
+            }
+
+            updateDisplay();
+            otpTimerInterval = setInterval(updateDisplay, 1000);
+        }
+
+        async function sendRegisterOTP() {
+            const name = document.getElementById('reg-name').value.trim();
+            const email = document.getElementById('reg-email').value.trim();
+            const password = document.getElementById('reg-password').value;
+            const role = document.getElementById('reg-role').value;
+            const sendBtn = document.getElementById('reg-send-otp-btn');
+
+            if (!name || !email || !password) {
+                showMessage('Please fill in all registration fields.', 'error');
+                return;
+            }
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showMessage('Please enter a valid email address.', 'error');
+                return;
+            }
+
+            try {
+                sendBtn.disabled = true;
+                sendBtn.innerHTML = '<i class="fas fa-spinner spin-icon"></i> Sending OTP...';
+
+                const res = await fetch(`${API_BASE}/auth/send-otp`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: email })
+                });
+
+                const data = await res.json();
+
+                if (res.ok) {
+                    // Stop camera stream once leaving step 1
+                    stopCameraStream();
+
+                    // Switch to OTP Verification step
+                    document.getElementById('reg-step-details').classList.add('hidden');
+                    document.getElementById('reg-step-otp').classList.remove('hidden');
+                    document.getElementById('reg-otp-email-display').textContent = email;
+                    
+                    const otpInput = document.getElementById('reg-otp-input');
+                    otpInput.value = '';
+                    otpInput.focus();
+
+                    showMessage('Verification code sent to ' + email + '. Please check your inbox.', 'success');
+                    startOtpTimer(300);
+                } else {
+                    showMessage(data.detail || 'Failed to send verification OTP.', 'error');
+                }
+            } catch (err) {
+                console.error(err);
+                showMessage('Unable to connect to server. Please try again.', 'error');
+            } finally {
+                sendBtn.disabled = false;
+                sendBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Verification OTP';
+            }
+        }
+
+        async function resendRegisterOTP() {
+            const email = document.getElementById('reg-email').value.trim();
+            const resendBtn = document.getElementById('reg-resend-btn');
+
+            if (!email) {
+                backToRegDetails();
+                return;
+            }
+
+            try {
+                resendBtn.disabled = true;
+                resendBtn.textContent = 'Sending...';
+
+                const res = await fetch(`${API_BASE}/auth/send-otp`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: email })
+                });
+
+                const data = await res.json();
+
+                if (res.ok) {
+                    showMessage('A fresh OTP code has been sent to ' + email, 'success');
+                    startOtpTimer(300);
+                } else {
+                    showMessage(data.detail || 'Failed to resend OTP.', 'error');
+                    resendBtn.disabled = false;
+                }
+            } catch (err) {
+                showMessage('Network error while resending OTP.', 'error');
+                resendBtn.disabled = false;
+            } finally {
+                resendBtn.textContent = 'Resend OTP';
+            }
+        }
+
+        async function verifyAndRegister() {
+            const name = document.getElementById('reg-name').value.trim();
+            const email = document.getElementById('reg-email').value.trim();
+            const password = document.getElementById('reg-password').value;
+            const role = document.getElementById('reg-role').value;
+            const otp = document.getElementById('reg-otp-input').value.trim();
+            const verifyBtn = document.getElementById('reg-verify-btn');
+
+            if (!otp) {
+                showMessage('Please enter the 6-digit OTP code received in your email.', 'error');
+                return;
+            }
+
+            if (!/^\d{6}$/.test(otp)) {
+                showMessage('OTP must be exactly 6 numeric digits.', 'error');
+                return;
+            }
+
+            try {
+                verifyBtn.disabled = true;
+                verifyBtn.innerHTML = '<i class="fas fa-spinner spin-icon"></i> Verifying...';
+
+                const res = await fetch(`${API_BASE}/auth/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name: name,
+                        email: email,
+                        password: password,
+                        role: role,
+                        otp: otp,
+                        photo_base64: capturedPhotoBase64
+                    })
+                });
+
+                const data = await res.json();
+
+                if (res.ok) {
+                    if (otpTimerInterval) clearInterval(otpTimerInterval);
+                    showMessage('Account registered & verified successfully! Logging you in...', 'success');
+
+                    // Auto-login with registered credentials
+                    try {
+                        const loginRes = await fetch(`${API_BASE}/auth/login`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ email, password })
+                        });
+                        const loginData = await loginRes.json();
+                        if (loginRes.ok) {
+                            authToken = loginData.access_token;
+                            localStorage.setItem('token', authToken);
+                            await fetchCurrentUser();
+                            showDashboard();
+                            return;
+                        }
+                    } catch (loginErr) {
+                        console.error('Auto login fallback:', loginErr);
+                    }
+
+                    // Fallback to login tab if auto-login didn't complete
+                    switchAuthTab('login');
+                    document.getElementById('login-email').value = email;
+                    document.getElementById('login-password').value = password;
+                } else {
+                    showMessage(data.detail || 'Registration failed. Please check OTP.', 'error');
+                }
+            } catch (err) {
+                console.error(err);
+                showMessage('Network error during registration.', 'error');
+            } finally {
+                verifyBtn.disabled = false;
+                verifyBtn.innerHTML = '<i class="fas fa-check-circle"></i> Verify OTP & Register';
+            }
+        }
+
+        async function login() {
+            const email = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value;
+            
+            if (!email || !password) {
+                showMessage('Please fill in all fields', 'error');
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    authToken = data.access_token;
+                    localStorage.setItem('token', authToken);
+                    
+                    // Fetch user info with token
+                    await fetchCurrentUser();
+                    
+                    showMessage('Login successful!', 'success');
+                    showDashboard();
+                } else {
+                    showMessage(data.detail || 'Invalid credentials', 'error');
+                }
+            } catch (error) {
+                showMessage('Network error. Please try again.', 'error');
+            }
+        }
+
+        async function fetchCurrentUser() {
+            try {
+                const res = await fetch(`${API_BASE}/auth/me`, {
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+                if (res.ok) {
+                    currentUser = await res.json();
+                    localStorage.setItem('user', JSON.stringify(currentUser));
+                } else {
+                    currentUser = { id: 1, email: document.getElementById('login-email').value, role: 'user' };
+                    localStorage.setItem('user', JSON.stringify(currentUser));
+                }
+            } catch (e) {
+                currentUser = { id: 1, email: document.getElementById('login-email').value, role: 'user' };
+            }
+        }
+
+        function logout() {
+            stopCameraStream();
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            authToken = null;
+            currentUser = null;
+            
+            if (window.google && google.accounts && google.accounts.id) {
+                try {
+                    google.accounts.id.disableAutoSelect();
+                } catch (e) {}
+            }
+
+            document.getElementById('auth-section').classList.remove('hidden');
+            document.getElementById('dashboard-section').classList.remove('active');
+            document.getElementById('user-info').classList.add('hidden');
+            
+            switchAuthTab('user-google');
+            showMessage('Logged out successfully', 'success');
+        }
+
+        function showDashboard() {
+            document.getElementById('auth-section').classList.add('hidden');
+            document.getElementById('dashboard-section').classList.add('active');
+            document.getElementById('user-info').classList.remove('hidden');
+            
+            const displayName = currentUser.name || (currentUser.email ? currentUser.email.split('@')[0] : 'User');
+            document.getElementById('user-name').textContent = displayName;
+            document.getElementById('user-role-badge').textContent = (currentUser.role || 'USER').toUpperCase();
+
+            // Display user avatar if photo exists
+            const avatarContainer = document.getElementById('user-avatar-container');
+            if (avatarContainer) {
+                if (currentUser.photo_path) {
+                    avatarContainer.innerHTML = `<img src="${getImageUrl(currentUser.photo_path)}" class="user-avatar-img" alt="Avatar">`;
+                } else {
+                    avatarContainer.innerHTML = '<i class="fas fa-user-circle"></i>';
+                }
+            }
+
+            // Show admin review claims card only for admin users
+            const adminCard = document.getElementById('admin-card');
+            if (adminCard) {
+                if (currentUser.role && currentUser.role.toLowerCase() === 'admin') {
+                    adminCard.style.display = 'block';
+                } else {
+                    adminCard.style.display = 'none';
+                }
+            }
+
+            // Fetch notifications count
+            checkNotificationsCount();
+        }
+
+        function showDashboardHome() {
+            document.querySelectorAll('.modal').forEach(m => m.classList.remove('active'));
+            checkNotificationsCount();
+        }
+
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function previewImage(url) {
+            document.getElementById('preview-image-src').src = url;
+            openModal('preview-image-modal');
+        }
+
+        function getImageUrl(path) {
+            if (!path) return '';
+            if (path.startsWith('http://') || path.startsWith('https://')) return path;
+            const cleanPath = path.replace(/\\/g, '/');
+            return cleanPath.startsWith('/') ? cleanPath : '/' + cleanPath;
+        }
+
+        // ==================== NOTIFICATIONS / INBOX ====================
+        async function checkNotificationsCount() {
+            if (!authToken) return;
+            try {
+                const res = await fetch(`${API_BASE}/notifications/my`, {
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+                if (res.ok) {
+                    const notifs = await res.json();
+                    const unread = notifs.filter(n => !n.is_read).length;
+                    const badge = document.getElementById('notif-badge');
+                    if (unread > 0) {
+                        badge.textContent = unread;
+                        badge.style.display = 'block';
+                    } else {
+                        badge.style.display = 'none';
+                    }
+                }
+            } catch (e) {}
+        }
+
+        async function openNotificationsModal() {
+            openModal('notifications-modal');
+            const container = document.getElementById('notifications-container');
+            container.innerHTML = '<div class="empty-state"><i class="fas fa-spinner fa-spin"></i><p>Loading messages...</p></div>';
+
+            try {
+                const res = await fetch(`${API_BASE}/notifications/my`, {
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+                if (res.ok) {
+                    const notifs = await res.json();
+                    if (notifs.length === 0) {
+                        container.innerHTML = '<div class="empty-state"><i class="fas fa-inbox"></i><p>No messages or return requests yet.</p></div>';
+                        return;
+                    }
+
+                    container.innerHTML = notifs.map(n => `
+                        <div class="notif-card ${!n.is_read ? 'unread' : ''}">
+                            <div class="notif-card-header">
+                                <strong style="font-size: 15px; color: ${!n.is_read ? '#ff6b6b' : '#fff'};">
+                                    <i class="fas fa-envelope-open-text"></i> ${n.title}
+                                </strong>
+                                <span style="font-size: 12px; color: #888;">${new Date(n.created_at).toLocaleString()}</span>
+                            </div>
+
+                            <p style="font-size: 14px; color: #ddd; line-height: 1.5; margin: 10px 0;">
+                                ${n.message}
+                            </p>
+
+                            ${(n.contact_name || n.contact_email) ? `
+                                <div class="contact-box">
+                                    <h5><i class="fas fa-address-card"></i> Contact Details for Return Coordination:</h5>
+                                    ${n.contact_name ? `<div class="contact-item"><strong>Name:</strong> ${n.contact_name}</div>` : ''}
+                                    ${n.contact_email ? `<div class="contact-item"><strong>Email:</strong> <a href="mailto:${n.contact_email}">${n.contact_email}</a></div>` : ''}
+                                </div>
+                            ` : ''}
+
+                            <div style="display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap;">
+                                ${n.item_id ? `
+                                    <button class="action-btn success" onclick="markItemReturned(${n.item_id})">
+                                        <i class="fas fa-check-double"></i> Confirm Item Handover / Returned
+                                    </button>
+                                ` : ''}
+                                ${!n.is_read ? `
+                                    <button class="action-btn" onclick="markNotifRead(${n.id})">
+                                        <i class="fas fa-check"></i> Mark as Read
+                                    </button>
+                                ` : ''}
+                            </div>
+                        </div>
+                    `).join('');
+                } else {
+                    container.innerHTML = '<p style="color: #ff6b6b; padding: 20px;">Failed to load messages.</p>';
+                }
+            } catch (e) {
+                container.innerHTML = '<p style="color: #ff6b6b; padding: 20px;">Network error.</p>';
+            }
+        }
+
+        async function markNotifRead(notifId) {
+            try {
+                await fetch(`${API_BASE}/notifications/${notifId}/read`, { method: 'PUT' });
+                checkNotificationsCount();
+                openNotificationsModal();
+            } catch (e) {}
+        }
+
+        // ==================== ITEM REPORTING ====================
+        async function reportItem() {
+            const name = document.getElementById('item-name').value.trim();
+            const category = document.getElementById('item-category').value;
+            const description = document.getElementById('item-description').value.trim();
+            const location = document.getElementById('item-location').value.trim();
+            const date = document.getElementById('item-date').value;
+            const itemType = document.getElementById('item-type').value;
+            const imageFile = document.getElementById('item-image').files[0];
+
+            if (!name || !description || !location || !date || !imageFile) {
+                showMessage('Please fill in all fields and select a photo', 'error');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('item_type', itemType);
+            formData.append('name', name);
+            formData.append('category', category);
+            formData.append('description', description);
+            formData.append('location', location);
+            formData.append('date', date);
+            if (currentUser && currentUser.id) {
+                formData.append('user_id', currentUser.id);
+            }
+            formData.append('image', imageFile);
+
+            try {
+                const headers = {};
+                if (authToken) headers['Authorization'] = `Bearer ${authToken}`;
+
+                const response = await fetch(`${API_BASE}/items/`, {
+                    method: 'POST',
+                    headers: headers,
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showMessage(`Item "${name}" reported successfully!`, 'success');
+                    closeModal('report-modal');
+                    // Reset form
+                    document.getElementById('item-name').value = '';
+                    document.getElementById('item-description').value = '';
+                    document.getElementById('item-location').value = '';
+                    document.getElementById('item-image').value = '';
+                } else {
+                    showMessage(data.detail || 'Failed to report item', 'error');
+                }
+            } catch (error) {
+                showMessage('Network error. Please try again.', 'error');
+            }
+        }
+
+        // ==================== AI SEARCH & MATCHING ====================
+        async function searchMatches() {
+            const name = document.getElementById('search-name').value.trim();
+            const category = document.getElementById('search-category').value;
+            const imageFile = document.getElementById('search-image').files[0];
+
+            if (!name && !category && !imageFile) {
+                showMessage('Please enter a name, category, or upload an image', 'error');
+                return;
+            }
+
+            const formData = new FormData();
+            if (imageFile) {
+                formData.append('image', imageFile);
+            }
+
+            try {
+                let url = `${API_BASE}/matches/search?top_n=12`;
+                if (category) url += `&category=${encodeURIComponent(category)}`;
+                if (name) url += `&name=${encodeURIComponent(name)}`;
+
+                const response = await fetch(url, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    renderSearchResults(data.matches);
+                    showMessage(`Found ${data.matches.length} matches!`, 'success');
+                } else {
+                    showMessage(data.detail || 'Search failed', 'error');
+                }
+            } catch (error) {
+                showMessage('Network error during search.', 'error');
+            }
+        }
+
+        function renderSearchResults(matches) {
+            const container = document.getElementById('search-results');
+            if (!matches || matches.length === 0) {
+                container.innerHTML = '<div class="empty-state" style="grid-column: 1/-1;"><i class="fas fa-search"></i><p>No matching items found. Try different filters or another image.</p></div>';
+                return;
+            }
+
+            container.innerHTML = matches.map(m => renderItemCard(m.item, m.score)).join('');
+        }
+
+        // ==================== BROWSE ALL ITEMS ====================
+        async function openBrowseItemsModal() {
+            openModal('browse-modal');
+            const container = document.getElementById('browse-items-container');
+            container.innerHTML = '<div class="empty-state" style="grid-column: 1/-1;"><i class="fas fa-spinner fa-spin"></i><p>Loading items...</p></div>';
+
+            try {
+                const res = await fetch(`${API_BASE}/items/`);
+                if (res.ok) {
+                    allBrowseItems = await res.json();
+                    filterBrowse('all');
+                } else {
+                    container.innerHTML = '<p style="color: #ff6b6b; padding: 20px;">Failed to load items.</p>';
+                }
+            } catch (e) {
+                container.innerHTML = '<p style="color: #ff6b6b; padding: 20px;">Network error loading items.</p>';
+            }
+        }
+
+        function filterBrowse(type, tabEl) {
+            if (tabEl) {
+                document.querySelectorAll('#browse-modal .nav-pill').forEach(p => p.classList.remove('active'));
+                tabEl.classList.add('active');
+            }
+
+            let filtered = allBrowseItems;
+            if (type !== 'all') {
+                filtered = allBrowseItems.filter(i => (i.item_type || '').toLowerCase() === type);
+            }
+
+            const container = document.getElementById('browse-items-container');
+            if (filtered.length === 0) {
+                container.innerHTML = '<div class="empty-state" style="grid-column: 1/-1;"><i class="fas fa-box-open"></i><p>No items found in this section.</p></div>';
+                return;
+            }
+
+            container.innerHTML = filtered.map(item => renderItemCard(item)).join('');
+        }
+
+        // ==================== ITEM CARD TEMPLATE ====================
+        function renderItemCard(item, score = null) {
+            const imgSrc = getImageUrl(item.image_path);
+            const isFound = (item.item_type || '').toLowerCase() === 'found';
+            const itemTypeBadge = isFound 
+                ? `<span class="item-badge badge-found"><i class="fas fa-hand-holding-heart"></i> FOUND</span>` 
+                : `<span class="item-badge badge-lost"><i class="fas fa-question-circle"></i> LOST</span>`;
+            
+            const scoreBadge = score !== null 
+                ? `<span class="badge-score"><i class="fas fa-sparkles"></i> ${(score * 100).toFixed(0)}% Match</span>` 
+                : '';
+
+            const safeItemJson = encodeURIComponent(JSON.stringify(item));
+
+            return `
+                <div class="item-card">
+                    <div class="item-img-container">
+                        ${imgSrc ? `<img src="${imgSrc}" alt="${item.name}" onclick="previewImage('${imgSrc}')">` : '<i class="fas fa-image" style="font-size: 32px; color: #555;"></i>'}
+                        ${itemTypeBadge}
+                        ${scoreBadge}
+                    </div>
+                    <div class="item-details">
+                        <h4>${item.name}</h4>
+                        <div class="item-meta"><i class="fas fa-tag"></i> ${item.category}</div>
+                        <div class="item-meta"><i class="fas fa-map-marker-alt"></i> ${item.location}</div>
+                        <div class="item-meta"><i class="fas fa-calendar"></i> ${new Date(item.date).toLocaleDateString()}</div>
+                        <div class="item-meta"><i class="fas fa-info-circle"></i> Status: <span style="text-transform:uppercase; font-weight:700;">${item.status}</span></div>
+                        <p class="item-desc">${item.description || 'No description provided.'}</p>
+                        
+                        ${item.status === 'active' ? `
+                            <button class="claim-btn" onclick="openClaimModal('${safeItemJson}')">
+                                <i class="fas fa-certificate"></i> Claim This Item
+                            </button>
+                        ` : `
+                            <div style="text-align: center; font-size: 12px; color: #888; padding: 6px; background: rgba(255,255,255,0.03); border-radius: 6px;">
+                                Item is ${item.status.toUpperCase()}
+                            </div>
+                        `}
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==================== CLAIMING SYSTEM ====================
+        function openClaimModal(encodedItem) {
+            const item = JSON.parse(decodeURIComponent(encodedItem));
+            document.getElementById('claim-item-id').value = item.id;
+            document.getElementById('claim-message').value = '';
+            document.getElementById('claim-bill-image').value = '';
+            document.getElementById('claim-proof-image').value = '';
+
+            const banner = document.getElementById('claim-target-banner');
+            const imgSrc = getImageUrl(item.image_path);
+            banner.innerHTML = `
+                ${imgSrc ? `<img src="${imgSrc}">` : ''}
+                <div>
+                    <h4 style="font-size: 16px; margin-bottom: 4px;">Claiming: ${item.name}</h4>
+                    <p style="font-size: 12px; color: #a0a0a0;"><i class="fas fa-map-marker-alt"></i> ${item.location} &bull; <i class="fas fa-tag"></i> ${item.category}</p>
+                </div>
+            `;
+
+            openModal('claim-item-modal');
+        }
+
+        async function submitClaim() {
+            const itemId = document.getElementById('claim-item-id').value;
+            const message = document.getElementById('claim-message').value.trim();
+            const billFile = document.getElementById('claim-bill-image').files[0];
+            const proofFile = document.getElementById('claim-proof-image').files[0];
+
+            if (!message && !billFile && !proofFile) {
+                showMessage('Please provide proof details, bill photo, or prior photo of the item', 'error');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('item_id', itemId);
+            if (message) formData.append('message', message);
+            if (billFile) formData.append('bill_image', billFile);
+            if (proofFile) formData.append('proof_image', proofFile);
+
+            try {
+                const headers = {};
+                if (authToken) headers['Authorization'] = `Bearer ${authToken}`;
+
+                const response = await fetch(`${API_BASE}/claims/`, {
+                    method: 'POST',
+                    headers: headers,
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showMessage('Claim submitted successfully with proof photos! Admin will review shortly.', 'success');
+                    closeModal('claim-item-modal');
+                } else {
+                    showMessage(data.detail || 'Failed to submit claim', 'error');
+                }
+            } catch (error) {
+                showMessage('Network error submitting claim.', 'error');
+            }
+        }
+
+        // ==================== MY ITEMS ====================
+        async function openMyItemsModal() {
+            openModal('my-items-modal');
+            const container = document.getElementById('my-items-container');
+            container.innerHTML = '<div class="empty-state" style="grid-column: 1/-1;"><i class="fas fa-spinner fa-spin"></i><p>Loading your items...</p></div>';
+
+            try {
+                const headers = {};
+                if (authToken) headers['Authorization'] = `Bearer ${authToken}`;
+
+                const res = await fetch(`${API_BASE}/items/my`, { headers });
+                if (res.ok) {
+                    const items = await res.json();
+                    if (items.length === 0) {
+                        container.innerHTML = '<div class="empty-state" style="grid-column: 1/-1;"><i class="fas fa-box-open"></i><p>You have not reported any items yet.</p></div>';
+                        return;
+                    }
+                    container.innerHTML = items.map(item => `
+                        <div class="item-card">
+                            <div class="item-img-container">
+                                ${item.image_path ? `<img src="${getImageUrl(item.image_path)}" onclick="previewImage('${getImageUrl(item.image_path)}')">` : ''}
+                                <span class="item-badge badge-${item.item_type}">${item.item_type.toUpperCase()}</span>
+                            </div>
+                            <div class="item-details">
+                                <h4>${item.name}</h4>
+                                <div class="item-meta"><i class="fas fa-tag"></i> ${item.category}</div>
+                                <div class="item-meta"><i class="fas fa-map-marker-alt"></i> ${item.location}</div>
+                                <div class="item-meta"><i class="fas fa-calendar"></i> ${new Date(item.date).toLocaleDateString()}</div>
+                                <div class="item-meta"><i class="fas fa-info-circle"></i> Status: <strong style="text-transform:uppercase;">${item.status}</strong></div>
+                                <p class="item-desc">${item.description}</p>
+                                
+                                <div style="display: flex; gap: 8px; margin-top: auto;">
+                                    ${item.status !== 'returned' ? `
+                                        <button class="action-btn success" style="flex: 1;" onclick="markItemReturned(${item.id})">
+                                            <i class="fas fa-check"></i> Mark Returned
+                                        </button>
+                                    ` : ''}
+                                    <button class="action-btn danger" onclick="deleteItem(${item.id})">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                } else {
+                    container.innerHTML = '<p style="color: #ff6b6b; padding: 20px;">Failed to load your items.</p>';
+                }
+            } catch (e) {
+                container.innerHTML = '<p style="color: #ff6b6b; padding: 20px;">Network error.</p>';
+            }
+        }
+
+        async function markItemReturned(itemId) {
+            try {
+                const res = await fetch(`${API_BASE}/admin/items/${itemId}/returned`, { method: 'PUT' });
+                if (res.ok) {
+                    showMessage('Item marked as RETURNED!', 'success');
+                    openMyItemsModal();
+                    checkNotificationsCount();
+                } else {
+                    showMessage('Failed to update item status', 'error');
+                }
+            } catch (e) {
+                showMessage('Network error', 'error');
+            }
+        }
+
+        async function deleteItem(itemId) {
+            if (!confirm('Are you sure you want to delete this item?')) return;
+            try {
+                const res = await fetch(`${API_BASE}/items/${itemId}`, { method: 'DELETE' });
+                if (res.ok) {
+                    showMessage('Item deleted successfully', 'success');
+                    openMyItemsModal();
+                } else {
+                    showMessage('Failed to delete item', 'error');
+                }
+            } catch (e) {
+                showMessage('Network error', 'error');
+            }
+        }
+
+        // ==================== MY CLAIMS ====================
+        async function openMyClaimsModal() {
+            openModal('my-claims-modal');
+            const container = document.getElementById('my-claims-container');
+            container.innerHTML = '<div class="empty-state"><i class="fas fa-spinner fa-spin"></i><p>Loading your claims...</p></div>';
+
+            try {
+                const headers = {};
+                if (authToken) headers['Authorization'] = `Bearer ${authToken}`;
+
+                const res = await fetch(`${API_BASE}/claims/my`, { headers });
+                if (res.ok) {
+                    const claims = await res.json();
+                    if (claims.length === 0) {
+                        container.innerHTML = '<div class="empty-state"><i class="fas fa-file-signature"></i><p>You have not submitted any claims yet.</p></div>';
+                        return;
+                    }
+
+                    container.innerHTML = claims.map(claim => {
+                        const statusColors = {
+                            'pending': '#f39c12',
+                            'approved': '#2ecc71',
+                            'rejected': '#e74c3c'
+                        };
+                        const statusColor = statusColors[claim.status.toLowerCase()] || '#a0a0a0';
+
+                        return `
+                            <div class="claim-card">
+                                <div class="claim-card-header">
+                                    <div>
+                                        <strong>Claim #${claim.id}</strong> (Item ID: #${claim.item_id})
+                                        <span style="font-size: 12px; color: #888; margin-left: 10px;">${new Date(claim.created_at).toLocaleString()}</span>
+                                    </div>
+                                    <span style="background: ${statusColor}22; color: ${statusColor}; border: 1px solid ${statusColor}; padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: 700; text-transform: uppercase;">
+                                        ${claim.status}
+                                    </span>
+                                </div>
+                                
+                                <p style="font-size: 14px; margin-bottom: 10px; color: #ddd;">
+                                    <strong>Claim Notes:</strong> ${claim.message || 'No description provided.'}
+                                </p>
+
+                                ${(claim.bill_image_path || claim.proof_image_path) ? `
+                                    <div style="font-size: 12px; color: #a0a0a0; margin-bottom: 6px;"><strong>Submitted Proof Photos:</strong></div>
+                                    <div class="proof-photos-grid">
+                                        ${claim.bill_image_path ? `
+                                            <div class="proof-photo-item">
+                                                <img src="${getImageUrl(claim.bill_image_path)}" onclick="previewImage('${getImageUrl(claim.bill_image_path)}')">
+                                                <div class="proof-photo-label"><i class="fas fa-receipt"></i> Bill / Receipt</div>
+                                            </div>
+                                        ` : ''}
+                                        ${claim.proof_image_path ? `
+                                            <div class="proof-photo-item">
+                                                <img src="${getImageUrl(claim.proof_image_path)}" onclick="previewImage('${getImageUrl(claim.proof_image_path)}')">
+                                                <div class="proof-photo-label"><i class="fas fa-camera"></i> Item Photo Proof</div>
+                                            </div>
+                                        ` : ''}
+                                    </div>
+                                ` : '<p style="font-size: 12px; color: #888;">No proof photos attached.</p>'}
+                            </div>
+                        `;
+                    }).join('');
+                } else {
+                    container.innerHTML = '<p style="color: #ff6b6b; padding: 20px;">Failed to load your claims.</p>';
+                }
+            } catch (e) {
+                container.innerHTML = '<p style="color: #ff6b6b; padding: 20px;">Network error.</p>';
+            }
+        }
+
+        // ==================== ADMIN CLAIMS REVIEW ====================
+        async function openAdminClaimsModal() {
+            openModal('admin-claims-modal');
+            const container = document.getElementById('admin-claims-container');
+            container.innerHTML = '<div class="empty-state"><i class="fas fa-spinner fa-spin"></i><p>Loading claims for admin review...</p></div>';
+
+            try {
+                const res = await fetch(`${API_BASE}/admin/claims`);
+                if (res.ok) {
+                    const claims = await res.json();
+                    if (claims.length === 0) {
+                        container.innerHTML = '<div class="empty-state"><i class="fas fa-check-double"></i><p>No claims currently submitted.</p></div>';
+                        return;
+                    }
+
+                    container.innerHTML = claims.map(claim => `
+                        <div class="claim-card">
+                            <div class="claim-card-header">
+                                <div>
+                                    <strong>Claim #${claim.id}</strong> on <strong>Item #${claim.item_id}</strong> &bull; Claimant User ID: ${claim.claimant_id}
+                                    <div style="font-size: 12px; color: #888;">Submitted: ${new Date(claim.created_at).toLocaleString()}</div>
+                                </div>
+                                <span style="background: rgba(255,255,255,0.1); padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: 700; text-transform: uppercase;">
+                                    ${claim.status}
+                                </span>
+                            </div>
+
+                            <p style="font-size: 14px; margin-bottom: 10px; color: #ddd;">
+                                <strong>Message from Claimant:</strong> ${claim.message || 'None'}
+                            </p>
+
+                            ${(claim.bill_image_path || claim.proof_image_path) ? `
+                                <div style="font-size: 12px; color: #a0a0a0; margin-bottom: 6px;"><strong>Submitted Proof Photos (Click to enlarge):</strong></div>
+                                <div class="proof-photos-grid">
+                                    ${claim.bill_image_path ? `
+                                        <div class="proof-photo-item">
+                                            <img src="${getImageUrl(claim.bill_image_path)}" onclick="previewImage('${getImageUrl(claim.bill_image_path)}')">
+                                            <div class="proof-photo-label"><i class="fas fa-receipt"></i> Bill / Receipt Photo</div>
+                                        </div>
+                                    ` : ''}
+                                    ${claim.proof_image_path ? `
+                                        <div class="proof-photo-item">
+                                            <img src="${getImageUrl(claim.proof_image_path)}" onclick="previewImage('${getImageUrl(claim.proof_image_path)}')">
+                                            <div class="proof-photo-label"><i class="fas fa-camera"></i> Item Photo Proof</div>
+                                        </div>
+                                    ` : ''}
+                                </div>
+                            ` : '<p style="font-size: 12px; color: #888;">No proof photos attached.</p>'}
+
+                            <div style="display: flex; gap: 10px; margin-top: 15px;">
+                                ${claim.status === 'pending' ? `
+                                    <button class="action-btn success" onclick="reviewClaim(${claim.id}, true)">
+                                        <i class="fas fa-check-circle"></i> Approve Claim & Connect Users
+                                    </button>
+                                    <button class="action-btn danger" onclick="reviewClaim(${claim.id}, false)">
+                                        <i class="fas fa-times-circle"></i> Reject Claim
+                                    </button>
+                                ` : `
+                                    <div style="font-size: 12px; color: #888;">
+                                        Verified at: ${claim.verified_at ? new Date(claim.verified_at).toLocaleString() : 'N/A'}
+                                    </div>
+                                `}
+                            </div>
+                        </div>
+                    `).join('');
+                } else {
+                    container.innerHTML = '<p style="color: #ff6b6b; padding: 20px;">Failed to load claims for admin.</p>';
+                }
+            } catch (e) {
+                container.innerHTML = '<p style="color: #ff6b6b; padding: 20px;">Network error.</p>';
+            }
+        }
+
+        async function reviewClaim(claimId, approved) {
+            const action = approved ? 'approve' : 'reject';
+            try {
+                const res = await fetch(`${API_BASE}/admin/claims/${claimId}/${action}`, { method: 'PUT' });
+                if (res.ok) {
+                    showMessage(`Claim #${claimId} ${action}d successfully! Notifications sent to Finder and Owner.`, 'success');
+                    openAdminClaimsModal();
+                } else {
+                    showMessage(`Failed to ${action} claim`, 'error');
+                }
+            } catch (e) {
+                showMessage('Network error during verification', 'error');
+            }
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+            }
+        };
+
+        // Poll notifications every 15 seconds
+        setInterval(checkNotificationsCount, 15000);
+
+        // Sanitize OTP input
+        document.addEventListener('DOMContentLoaded', () => {
+            const otpInput = document.getElementById('reg-otp-input');
+            if (otpInput) {
+                otpInput.addEventListener('input', function() {
+                    this.value = this.value.replace(/\D/g, '').slice(0, 6);
+                });
+                otpInput.addEventListener('keyup', function(e) {
+                    if (e.key === 'Enter' && this.value.length === 6) {
+                        verifyAndRegister();
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
